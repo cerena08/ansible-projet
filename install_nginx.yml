@@ -1,0 +1,17 @@
+- name: Installer nginx et deployer la page
+  hosts: web
+  become: true  # passe en sudo
+  vars_files:
+    - vars.yml
+  tasks:
+
+    - name: Installer nginx
+      apt:
+        name: nginx
+        state: present
+        update_cache: yes
+
+    - name: Deployer index.html personnalise
+      template: 
+        src: templates/index.html.j2
+        dest: /var/www/html/index.html
